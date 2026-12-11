@@ -1,0 +1,11 @@
+# Android 17 runs apps in versioned domains (platform_app_36, priv_app_36).
+# hardware/dolby only allows platform_app and priv_app, so mirror its rules.
+allow platform_app_36 hal_dms_hwservice:hwservice_manager find;
+binder_call(platform_app_36, hal_dms_default)
+get_prop(platform_app_36, audio_config_prop)
+hal_client_domain(platform_app_36, hal_dms)
+binder_call(hal_dms_default, platform_app_36)
+
+allow priv_app_36 hal_dms_hwservice:hwservice_manager find;
+binder_call(priv_app_36, hal_dms_default)
+binder_call(hal_dms_default, priv_app_36)
